@@ -34,7 +34,12 @@
             "styles": [
               "src/styles.scss"
             ],
-            "scripts": []
+            "scripts": [],
+            "allowedCommonJsDependencies": [
+              "angular-calendar",
+              "date-fns",
+              "angular-resizable-element"
+            ]
           },
           "configurations": {
             "production": {
@@ -91,7 +96,8 @@
               }
             ],
             "styles": [
-              "src/styles.scss"
+              "src/styles.scss",
+              "./node_modules/angular-calendar/css/angular-calendar.css"
             ],
             "scripts": []
           }

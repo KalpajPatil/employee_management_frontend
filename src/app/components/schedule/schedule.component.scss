@@ -1,0 +1,248 @@
+.employees-container {
+  min-height: 100vh;
+  padding: 2rem;
+  font-family: 'Bahnschrift Condensed', sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+
+  .title {
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    font-weight: 500;
+    color: #2c3e50;
+    margin: 0;
+  }
+
+  .back-btn {
+    color: #34495e;
+    text-decoration: underline;
+    cursor: pointer;
+    &:hover { color: #2c3e50; }
+  }
+}
+
+.content {
+  flex: 1;
+  max-width: 900px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Add Form - Grid with 5 columns for the top row */
+.add-form {
+  background: white;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+  margin-bottom: 2rem;
+  
+  /* Use 5 equal columns to prevent overlapping */
+  display: grid;
+  gap: 1.5rem; 
+  grid-template-columns: repeat(5, 1fr); 
+  align-items: end; /* Aligns inputs perfectly at the bottom */
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    min-width: 0; /* Important: allows grid items to shrink properly */
+    
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+      color: #34495e;
+      font-size: 0.95rem;
+      white-space: nowrap; /* Prevents labels from wrapping */
+    }
+
+    input, select {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 1.1rem; /* Slightly larger for Bahnschrift readability */
+      font-family: 'Bahnschrift Condensed', sans-serif;
+      box-sizing: border-box;
+      height: 45px; /* Ensures all inputs have identical height */
+
+      &:focus { 
+        border-color: #3498db; 
+        outline: none; 
+      }
+    }
+  }
+
+  .full-width { 
+    grid-column: span 5; 
+  }
+
+  button {
+    grid-column: span 5;
+    background: #2c3e50;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 1rem;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 1.2rem;
+    font-family: 'Bahnschrift Condensed', sans-serif;
+    margin-top: 0.5rem;
+
+    &:hover:not(:disabled) { background: #1a252f; }
+    &:disabled { opacity: 0.6; cursor: not-allowed; }
+  }
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr 1fr;
+    .full-width, button { grid-column: span 2; }
+  }
+}
+
+/* List Section */
+.list-section {
+  background: white;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+
+  .list-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    h2 { margin: 0; font-size: 1.3rem; color: #34495e; }
+    .refresh-btn {
+      background: #3498db; color: white; border: none;
+      padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer;
+    }
+  }
+}
+
+.employee-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem;
+  background: #f8f9fa;
+  border-radius: 12px;
+  border-left: 4px solid #3498db;
+  margin-bottom: 1rem;
+
+  .emp-info {
+    h3 { margin: 0; font-size: 1.2rem; }
+    .role { color: #27ae60; font-weight: bold; display: block; margin: 0.2rem 0; }
+    .availability { font-size: 0.9rem; color: #7f8c8d; }
+    .note-text { font-size: 0.85rem; color: #95a5a6; font-style: italic; margin-top: 0.5rem; }
+  }
+
+  .delete-btn {
+    background: #e74c3c; color: white; border: none;
+    padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer;
+    &:hover { background: #c0392b; }
+  }
+}
+
+.loading, .empty-state { text-align: center; padding: 2rem; color: #7f8c8d; }
+
+.error {
+  background: #e74c3c; color: white; padding: 1rem; border-radius: 8px;
+  text-align: center; margin-top: 1rem;
+  button { background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer; }
+}
+
+/* --- DARK THEME OVERRIDES --- */
+body.dark-theme {
+  .employees-container { color: white; }
+  .header .title { color: #f1f1f1; }
+  .add-form, .list-section {
+    background-color: #f7f6d2; /* Beige/Yellow tint */
+    input, select { background: #2a2a3e; color: white; border-color: #555; }
+    label, h2 { color: #2c3e50; }
+    button { background: #121212; }
+  }
+  .employee-card { background: #2a2a3e; h3 { color: white; } }
+}
+
+.edit-btn {
+  background: #f39c12;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  margin-right: 0.5rem;
+  &:hover { background: #e67e22; }
+}
+
+/* Slide-up Drawer Styling */
+.edit-drawer-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  animation: fadeIn 0.3s ease;
+}
+
+.edit-drawer {
+  background: white;
+  width: 100%;
+  max-width: 600px;
+  border-radius: 20px 20px 0 0;
+  padding: 2rem;
+  animation: slideUp 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+
+  .drawer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    h3 { margin: 0; color: #2c3e50; }
+    .close-btn { background: none; border: none; font-size: 2rem; cursor: pointer; color: #7f8c8d; }
+  }
+}
+
+.drawer-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  
+  input, select {
+    padding: 0.8rem;
+    border: 2px solid #e1e5e9;
+    border-radius: 12px;
+    font-family: inherit;
+    &:focus { border-color: #3498db; outline: none; }
+  }
+}
+
+.drawer-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+  button {
+    flex: 1; padding: 1rem; border: none; border-radius: 12px; font-weight: 500; cursor: pointer;
+    &.cancel-btn { background: #95a5a6; color: white; }
+    &.save-btn { background: #27ae60; color: white; }
+  }
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+
+/* Dark Theme Support */
+body.dark-theme .edit-drawer { 
+    background: #f7f6d2; 
+    input, select { background: #2a2a3e; color: white; border-color: #555; }
+}

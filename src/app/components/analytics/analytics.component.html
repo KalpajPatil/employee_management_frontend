@@ -1,0 +1,66 @@
+<div class="employees-container">
+    <header class="header">
+        <h1 class="title">Workforce Analytics</h1>
+        <a routerLink="/" class="back-btn">← Back to Home</a>
+    </header>
+
+    <div class="content">
+        <div class="add-form analytics-filters">
+            <input type="date" [(ngModel)]="ref_date" (change)="fetchAnalytics()" [disabled]="loading">
+
+            <select [(ngModel)]="period" (change)="fetchAnalytics()" [disabled]="loading">
+                <option value="day">Day</option>
+                <option value="week">Week</option>
+                <option value="month">Month</option>
+            </select>
+
+            <button (click)="fetchAnalytics()" [disabled]="loading">Update</button>
+        </div>
+
+        <div class="period-display" *ngIf="startDate && endDate && !loading">
+            <span class="info-tag">
+                Range: {{ startDate | date:'mediumDate' }} — {{ endDate | date:'mediumDate' }}
+            </span>
+        </div>
+
+        <div class="list-section" *ngIf="!loading; else loadingTemplate">
+            <div class="list-header">
+                <h2>Performance Summary ({{ analyticsData.length }})</h2>
+                <button (click)="fetchAnalytics()" class="refresh-btn">Refresh</button>
+            </div>
+
+            <div class="employees-list" *ngIf="analyticsData.length; else emptyState">
+                <div class="employee-card analytics-card" *ngFor="let stat of analyticsData">
+                    <div class="emp-info">
+                        <h3>{{ stat.employee_name || 'Employee #' + stat.employee_id }}</h3>
+                        <span class="role">ID: {{ stat.employee_id }}</span>
+
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <span class="stat-label">Total Shifts</span>
+                                <span class="stat-value">{{ stat.total_shifts }}</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Total Hours</span>
+                                <span class="stat-value">{{ stat.total_hours | number:'1.1-2' }}h</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <ng-template #loadingTemplate>
+            <div class="loading">Calculating analytics...</div>
+        </ng-template>
+
+        <ng-template #emptyState>
+            <div class="empty-state">No shift data found for the selected period.</div>
+        </ng-template>
+
+        <div class="error" *ngIf="error">
+            {{ error }}
+            <button (click)="error = null" class="error-close">×</button>
+        </div>
+    </div>
+</div>
