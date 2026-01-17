@@ -3,11 +3,36 @@ import { EmployeesComponent } from './components/employees/employees.component';
 import { HomeComponent } from './components/home/home.component';
 import { ScheduleComponent } from './components/schedule/schedule.component';
 import { AnalyticsComponent } from './components/analytics/analytics.component';
+import { LoginComponent } from './components/login/login.component';
+import { authGuard } from './guards/auth.guard'; // Import the guard
 
 export const routes: Routes = [
-    { path: '', component: HomeComponent }, // Cards live here now
-    { path: 'employees', component: EmployeesComponent },
-    { path: 'schedule', component: ScheduleComponent }, // Placeholder
-    { path: 'analytics', component: AnalyticsComponent },  // Placeholder
-    { path: '**', redirectTo: '' }
+    // 1. Public Route: The Login page is the default starting point
+    { path: 'login', component: LoginComponent },
+
+    // 2. Protected Routes: canActivate ensures state is checked before loading
+    {
+        path: 'home',
+        component: HomeComponent,
+        canActivate: [authGuard]
+    },
+    {
+        path: 'employees',
+        component: EmployeesComponent,
+        canActivate: [authGuard]
+    },
+    {
+        path: 'schedule',
+        component: ScheduleComponent,
+        canActivate: [authGuard]
+    },
+    {
+        path: 'analytics',
+        component: AnalyticsComponent,
+        canActivate: [authGuard]
+    },
+
+    // 3. Redirects and Wildcards
+    { path: '', redirectTo: 'login', pathMatch: 'full' },
+    { path: '**', redirectTo: 'login' }
 ];

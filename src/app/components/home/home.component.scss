@@ -31,13 +31,13 @@
   border-radius: 16px;
   padding: 2.5rem 2rem;
   text-decoration: none;
-  box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
   transition: all 0.3s ease;
-  border: 1px solid rgba(255,255,255,0.2);
+  border: 1px solid rgba(255, 255, 255, 0.2);
 
   &:hover {
     transform: translateY(-8px);
-    box-shadow: 0 16px 48px rgba(0,0,0,0.15);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.15);
   }
 
   h2 {
@@ -53,4 +53,61 @@
   }
 }
 
+.home-actions {
+  grid-column: 1 / -1;
+  /* Spans across the grid columns */
+  display: flex;
+  flex-direction: column;
+  /* Stacks buttons vertically */
+  align-items: center;
+  gap: 1rem;
+  /* Space between the two buttons */
+  margin-top: 1.5rem;
+}
 
+.theme-toggle,
+.logout-btn {
+  width: 100%;
+  max-width: 280px;
+  /* Matches the minimum width of your cards */
+  padding: 1rem;
+  border-radius: 12px;
+  border: none;
+  font-family: 'Bahnschrift Condensed', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.theme-toggle {
+  background: white;
+  color: #2c3e50;
+
+  &:hover {
+    background: #f8f9fa;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  }
+}
+
+.logout-btn {
+  background: #e74c3c;
+  color: white;
+
+  &:hover {
+    background: #c0392b;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+  }
+}
+
+/* Dark Theme Overrides */
+body.dark-theme {
+  .theme-toggle {
+    background: #2a2a3e;
+    color: #ffffff;
+    border: 1px solid #444;
+  }
+}

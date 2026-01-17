@@ -81,4 +81,26 @@ export class AnalyticsComponent implements OnInit {
       }
     });
   }
+
+  fetchAllTime() {
+    this.loading = true;
+    this.error = null;
+
+    // Clear local range variables for "All Time" view
+    this.startDate = null;
+    this.endDate = null;
+
+    // According to backend logic, if period and ref_date are null, 
+    // it fetches all-time data
+    this.http.get<any[]>(this.apiUrl).subscribe({
+      next: (data) => {
+        this.analyticsData = data;
+        this.loading = false;
+      },
+      error: (err) => {
+        this.error = err.error?.message || "Failed to load all-time analytics.";
+        this.loading = false;
+      }
+    });
+  }
 }

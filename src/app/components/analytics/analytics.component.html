@@ -1,7 +1,7 @@
 <div class="employees-container">
     <header class="header">
         <h1 class="title">Workforce Analytics</h1>
-        <a routerLink="/" class="back-btn">← Back to Home</a>
+        <a routerLink="/home" class="back-btn">← Back to Home</a>
     </header>
 
     <div class="content">
@@ -14,13 +14,17 @@
                 <option value="month">Month</option>
             </select>
 
-            <button (click)="fetchAnalytics()" [disabled]="loading">Update</button>
+            <button type="button" (click)="fetchAnalytics()" [disabled]="loading">Update</button>
+            <button type="button" class="all-time-btn" (click)="fetchAllTime()" [disabled]="loading">All Time</button>
         </div>
 
-        <div class="period-display" *ngIf="startDate && endDate && !loading">
-            <span class="info-tag">
+        <div class="period-display" *ngIf="!loading">
+            <span class="info-tag" *ngIf="startDate && endDate; else allTimeBadge">
                 Range: {{ startDate | date:'mediumDate' }} — {{ endDate | date:'mediumDate' }}
             </span>
+            <ng-template #allTimeBadge>
+                <span class="info-tag all-time-badge">Cumulative All-Time Data</span>
+            </ng-template>
         </div>
 
         <div class="list-section" *ngIf="!loading; else loadingTemplate">

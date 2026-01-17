@@ -12,12 +12,15 @@
     </a>
 
     <a [routerLink]="['/analytics']" class="card">
-      <h2>Summary Analytics</h2>
+      <h2>Workforce Analytics</h2>
       <p>Track workload and trends</p>
     </a>
 
-    <button class="theme-toggle" (click)="toggleTheme()">
-      {{ isDarkTheme ? '☀ Light Mode' : '🌙 Dark Mode' }}
-    </button>
+    <div class="home-actions">
+
+      <button class="logout-btn" (click)="onLogout()">
+         Sign Out
+      </button>
+    </div>
   </div>
 </div>

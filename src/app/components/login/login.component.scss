@@ -1,0 +1,93 @@
+/* Inherits global home-container and card styles */
+.home-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  font-family: 'Bahnschrift Condensed', -apple-system, sans-serif;
+  padding: 2rem;
+}
+
+.login-card {
+  max-width: 450px;
+  width: 100%;
+  text-align: center;
+  cursor: default; /* Remove pointer cursor from home cards */
+  
+  &:hover {
+    transform: none; /* Keep it static for better form usability */
+  }
+
+  h2 { margin-bottom: 0.5rem; color: #2c3e50; }
+  p { margin-bottom: 2rem; }
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  text-align: left;
+
+  .input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+
+    label {
+      font-weight: bold;
+      color: #34495e;
+      font-size: 0.9rem;
+    }
+
+    input {
+      padding: 0.8rem;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-family: 'Bahnschrift Condensed', sans-serif;
+      font-size: 1.1rem;
+      &:focus { border-color: #3498db; outline: none; }
+    }
+  }
+}
+
+.login-btn {
+  background: #2c3e50;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 1rem;
+  cursor: pointer;
+  font-family: 'Bahnschrift Condensed', sans-serif;
+  font-size: 1.2rem;
+  transition: background 0.3s;
+  margin-top: 1rem;
+
+  &:hover:not(:disabled) { background: #1a252f; }
+  &:disabled { opacity: 0.6; cursor: not-allowed; }
+}
+
+.error-msg {
+  color: #e74c3c;
+  font-weight: bold;
+  margin-top: 1rem;
+  text-align: center;
+}
+
+.hint-text {
+  margin-top: 2rem;
+  color: #7f8c8d;
+  font-size: 0.85rem;
+}
+
+/* Dark Mode Logic */
+body.dark-theme {
+  .home-container {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  }
+  .login-card {
+    background: #f7f6d2; /* Your signature dark mode beige */
+    input { background: #2a2a3e; color: white; border-color: #555; }
+  }
+}

@@ -1,0 +1,39 @@
+<div class="home-container">
+  <h1 class="title">Wasty Admin Login</h1>
+  
+  <div class="login-card card">
+    <h2>Authentication</h2>
+    <p>Please enter your credentials to continue</p>
+
+    <form class="login-form" (ngSubmit)="onLogin()">
+      <div class="input-group">
+        <label>Username</label>
+        <input 
+          type="text" 
+          [(ngModel)]="credentials.username" 
+          name="username" 
+          placeholder="admin"
+          required>
+      </div>
+
+      <div class="input-group">
+        <label>Password</label>
+        <input 
+          type="password" 
+          [(ngModel)]="credentials.password" 
+          name="password" 
+          placeholder="password123"
+          required>
+      </div>
+
+      <button type="submit" class="login-btn" [disabled]="loading || !credentials.username">
+        {{ loading ? 'Verifying...' : 'Sign In' }}
+      </button>
+
+      <div class="error-msg" *ngIf="error">
+        {{ error }}
+      </div>
+    </form>
+  </div>
+
+</div>
