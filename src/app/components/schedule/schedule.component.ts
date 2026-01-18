@@ -99,7 +99,7 @@ export class ScheduleComponent implements OnInit {
 
         this.loading = false;
       },
-      error: () => this.showError('Error creating shift. Check backend constraints.')
+      error: (err) => this.error = err.error?.message || err.error?.detail || "An unexpected error occurred."
     });
   }
 

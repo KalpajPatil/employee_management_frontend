@@ -66,7 +66,7 @@
                         <h3>{{ getEmployeeName(s.employee_id) }}</h3>
                         <span class="role">{{ s.shift | uppercase }}</span>
                         <span class="availability">
-                            {{ s.shift_date | date: 'EEEE, MMM d' }} | {{ s.start_time | date: 'HH:mm' }} - {{
+                            {{ s.shift_date | date: 'EEEE, MMM d, y' }} | {{ s.start_time | date: 'HH:mm' }} - {{
                             s.end_time | date: 'HH:mm' }}
                         </span>
                         <p class="note-text" *ngIf="s.note">"{{ s.note }}"</p>
